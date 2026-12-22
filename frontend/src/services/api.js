@@ -1,5 +1,20 @@
 const API_BASE = '/api/v1';
 
+const parseAuthResponse = async (res, fallbackMessage) => {
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().includes('json')) {
+    throw new Error(
+      `Authentication API returned HTTP ${res.status} instead of JSON. Check that the Vercel project root is the repository root and that the API function deployed successfully.`
+    );
+  }
+
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(data.detail || fallbackMessage);
+  }
+  return data;
+};
+
 const getAuthHeaders = () => {
   const token = localStorage.getItem('kitchenos_auth_token');
   return token ? { 'Authorization': `Bearer ${token}` } : {};
@@ -14,11 +29,7 @@ export const api = {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, full_name: fullName })
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.detail || 'Registration failed');
-      }
-      return data;
+      return parseAuthResponse(res, 'Registration failed');
     },
 
     login: async (email, password) => {
@@ -27,11 +38,7 @@ export const api = {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.detail || 'Invalid email or password');
-      }
-      return data;
+      return parseAuthResponse(res, 'Invalid email or password');
     },
 
     getMe: async () => {

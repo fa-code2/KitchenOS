@@ -114,7 +114,8 @@ pytest
 This repository is pre-configured for seamless 1-click deployment on **Vercel**:
 1. Push this repository to GitHub.
 2. Import the project into your Vercel dashboard.
-3. Configure environment variables in the Vercel project settings:
+3. Set the Vercel project's **Root Directory** to the repository root (the folder containing `vercel.json`), not `frontend`, so both the frontend and Python API are deployed.
+4. Configure environment variables in the Vercel project settings:
    - `GEMINI_API_KEY` (Google AI Studio API key)
    - `GEMINI_VISION_API_KEY` (Optional dedicated key for vision)
   - `OPENROUTER_API_KEY` (Optional OpenRouter key for LLM and vision fallback)
@@ -122,4 +123,4 @@ This repository is pre-configured for seamless 1-click deployment on **Vercel**:
   - `OPENROUTER_VISION_MODEL` (Optional vision model ID; defaults to `openai/gpt-4o-mini`)
    - `ELEVENLABS_API_KEY` (ElevenLabs API key)
    - `SECRET_KEY` (Random secret for JWT tokens)
-4. Deploy!
+5. Deploy!
