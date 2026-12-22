@@ -9,8 +9,7 @@ import {
   AlertCircle,
   Loader2,
   CheckCircle2,
-  ShieldCheck,
-  Zap
+  ShieldCheck
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -64,23 +63,6 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
       }, 600);
     } catch (err) {
       setError(err.message || 'Authentication failed. Please check your credentials.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDemoLogin = async () => {
-    setError(null);
-    setLoading(true);
-    try {
-      await login('demo@kitchenos.ai', 'password123');
-      setSuccessMsg('Signed in as Demo Chef!');
-      setTimeout(() => {
-        if (onSuccess) onSuccess();
-        onClose();
-      }, 600);
-    } catch (err) {
-      setError('Could not complete demo login.');
     } finally {
       setLoading(false);
     }
@@ -250,23 +232,6 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
             )}
           </button>
         </form>
-
-        {/* Quick Demo Login Option */}
-        <div className="mt-6 pt-5 border-t border-[#E6DBC8]">
-          <button
-            type="button"
-            onClick={handleDemoLogin}
-            disabled={loading}
-            className="w-full py-2.5 px-3 rounded-full bg-[#FAF5EB] hover:bg-[#F4ECE0] border border-[#E6DBC8] text-[#2D1F18] hover:text-[#A84323] text-xs font-bold flex items-center justify-center space-x-2 transition-all group"
-          >
-            <Zap className="w-4 h-4 text-[#A84323] group-hover:scale-110 transition-transform" />
-            <span> Instant Demo Login (1-Click)</span>
-          </button>
-          <p className="text-[10px] text-center text-[#8A7667] mt-2 font-medium">
-            No signup needed — test with preloaded pantry & recipe data
-          </p>
-        </div>
-
       </div>
     </div>
   );
